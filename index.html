@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vistara General Store - Everything you need, nothing you don't. Premium neighborhood essentials, fresh organic produce, and artisanal goods.">
+    <title>Vistara General Store | Premium Neighborhood Essentials</title>
+    <!-- Favicon Emoji -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%200%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>🛒</text></svg>">
+    
+    <style>
+        /* Google Fonts Import */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+        /* CSS Custom Properties / Design Tokens */
+        :root {
+            --bg: #0F0D0B;
+            --primary: #E8B84B;
+            --primary-hover: #F2C764;
+            --secondary: #C8522A;
+            --secondary-hover: #DF633A;
+            --surface: #1C1916;
+            --surface-hover: #26221E;
+            --text: #F5F0E8;
+            --muted: #8A7F72;
+            --border: rgba(232, 184, 75, 0.12);
+            --border-hover: rgba(232, 184, 75, 0.25);
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            --container-max: 1200px;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Reset & Base Styles */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #25211D;
+            border-radius: 5px;
+            border: 2px solid var(--bg);
+            transition: var(--transition-smooth);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Focus States for Accessibility */
+        a:focus-visible, 
+        button:focus-visible, 
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 4px;
+        }
+
+        /* Grain Texture Overlay */
+        .noise-overlay {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            right: -50%;
+            bottom: -50%;
+            width: 200%;
+            height: 200%;
+            background: transparent url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.035"/%3E%3C/svg%3E') repeat;
+            opacity: 0.85;
+            pointer-events: none;
+            z-index: 9999;
+            animation: noise-shift 0.2s infinite steps(4);
+        }
+
+        @keyframes noise-shift {
+            0% { transform: translate(0, 0); }
+            10% { transform: translate(-1%, -1%); }
+            20% { transform: translate(-2%, 1%); }
+            30% { transform: translate(1%, -2%); }
+            40% { transform: translate(-1%, 3%); }
+            50% { transform: translate(-2%, 1%); }
+            60% { transform: translate(1%, 2%); }
+            70% { transform: translate(3%, -2%); }
+            80% { transform: translate(-3%, 1%); }
+            90% { transform: translate(2%, 1%); }
+            100% { transform: translate(1%, -2%); }
+        }
+
+        /* Layout Container */
+        .container {
+            width: 90%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Common Section Header Styles */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tagline {
+            font-size: 0.85rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .section-title span {
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        /* Buttons & Shimmer Animations */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--bg);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(232, 184, 75, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid rgba(245, 240, 228, 0.2);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Shimmer sweep effect on hover */
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.25) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-25deg);
+            z-index: -1;
+            transition: none;
+        }
+
+        .btn:hover::after {
+            animation: shimmer-sweep 0.75s ease;
+        }
+
+        @keyframes shimmer-sweep {
+            100% { left: 150%; }
+        }
+
+        /* Sticky Glassmorphism Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 24px 0;
+            transition: var(--transition-smooth);
+            background: transparent;
+            border-bottom: 1px solid transparent;
+        }
+
+        .navbar.scrolled {
+            padding: 14px 0;
+            background: rgba(15, 13, 11, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+            z-index: 1001;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            filter: drop-shadow(0 2px 4px rgba(232, 184, 75, 0.2));
+        }
+
+        .logo-text-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            line-height: 1;
+        }
+
+        .logo-subtext {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--primary);
+            font-weight: 700;
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .btn-nav-contact {
+            border: 1px solid var(--primary);
+            padding: 10px 22px;
+            border-radius: 50px;
+            color: var(--primary) !important;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-nav-contact::after {
+            display: none !important;
+        }
+
+        .btn-nav-contact:hover {
+            background: var(--primary);
+            color: var(--bg) !important;
+        }
+
+        /* Mobile Menu Hamburguer Toggle */
+        .mobile-nav-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 26px;
+            height: 18px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 0;
+        }
+
+        .mobile-nav-toggle span {
+            width: 100%;
+            height: 2px;
+            background-color: var(--text);
+            transition: var(--transition-smooth);
+            transform-origin: left center;
+        }
+
+        /* Navbar Scrollspy active and scroll states */
+        @media (max-width: 900px) {
+            .mobile-nav-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                max-width: 320px;
+                height: 100vh;
+                background: rgba(28, 25, 22, 0.98);
+                backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 40px;
+                padding: 40px;
+                transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+                box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+                border-left: 1px solid var(--border);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .mobile-nav-toggle.open span:nth-child(1) {
+                transform: rotate(45deg);
+                background-color: var(--primary);
+            }
+
+            .mobile-nav-toggle.open span:nth-child(2) {
+                width: 0%;
+                opacity: 0;
+            }
+
+            .mobile-nav-toggle.open span:nth-child(3) {
+                transform: rotate(-45deg);
+                background-color: var(--primary);
+            }
+        }
+
+        /* Reveal on Scroll Core Styles */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-on-scroll.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        .delay-400 { transition-delay: 0.4s; }
+        .delay-500 { transition-delay: 0.5s; }
+
+        /* SECTION 1: HERO */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 120px;
+            padding-bottom: 80px;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(200, 82, 42, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(232, 184, 75, 0.08) 0%, transparent 40%);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+        }
+
+        .hero-pretitle {
+            font-size: 0.85rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 6.5vw, 5.2rem);
+            font-weight: 600;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .hero-title .char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .hero-title .char.revealed {
+            animation: letter-reveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes letter-reveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .underline-wrapper {
+            position: relative;
+            display: block;
+            margin-top: 10px;
+            width: fit-content;
+        }
+
+        .draw-underline {
+            width: 280px;
+            height: auto;
+            display: block;
+        }
+
+        .draw-underline path {
+            stroke-dasharray: 400;
+            stroke-dashoffset: 400;
+            animation: draw-line 1.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation-delay: 1.1s;
+        }
+
+        @keyframes draw-line {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--muted);
+            margin-top: 24px;
+            margin-bottom: 40px;
+            max-width: 580px;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Hero Floating Badges */
+        .floating-badge {
+            position: absolute;
+            padding: 14px 22px;
+            background: rgba(28, 25, 22, 0.65);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .badge-1 {
+            top: 22%;
+            left: 5%;
+            animation: float-badge-1 8s ease-in-out infinite alternate;
+        }
+
+        .badge-2 {
+            bottom: 25%;
+            left: 10%;
+            animation: float-badge-2 10s ease-in-out infinite alternate;
+        }
+
+        .badge-3 {
+            top: 38%;
+            right: 8%;
+            animation: float-badge-3 9s ease-in-out infinite alternate;
+        }
+
+        @keyframes float-badge-1 {
+            0% { transform: translateY(0) rotate(-2deg); }
+            100% { transform: translateY(-24px) rotate(4deg); }
+        }
+
+        @keyframes float-badge-2 {
+            0% { transform: translateY(0) translateX(0) rotate(1deg); }
+            100% { transform: translateY(20px) translateX(15px) rotate(-3deg); }
+        }
+
+        @keyframes float-badge-3 {
+            0% { transform: translateY(0) rotate(3deg); }
+            100% { transform: translateY(-30px) rotate(-3deg); }
+        }
+
+        /* Hero Right Side Decorative Graphic */
+        .hero-graphic {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-circle-bg {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(232, 184, 75, 0.05) 0%, transparent 60%);
+            z-index: -1;
+        }
+
+        .hero-main-illustration {
+            width: 100%;
+            max-width: 440px;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+            animation: slow-scale 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes slow-scale {
+            0% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.05) rotate(2deg); }
+        }
+
+        @media (max-width: 900px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .hero-content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .floating-badge {
+                display: none; /* Hide on smaller viewports to prevent layout clutter */
+            }
+
+            .hero-graphic {
+                display: none;
+            }
+        }
+
+        /* SECTION 2: MARQUEE TICKER */
+        .marquee {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 24px 0;
+            z-index: 5;
+            position: relative;
+        }
+
+        .marquee-group {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            min-width: 100%;
+            gap: 48px;
+            animation: scroll-left 32s linear infinite;
+        }
+
+        .marquee-item {
+            font-family: var(--font-display);
+            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+            font-weight: 500;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            white-space: nowrap;
+        }
+
+        .marquee-bullet {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        @keyframes scroll-left {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+
+        /* SECTION 3: CATEGORIES GRID */
+        .categories {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .categories::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(200, 82, 42, 0.04) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 45px 35px;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            outline: none;
+        }
+
+        .category-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.45),
+                0 0 25px rgba(232, 184, 75, 0.05);
+        }
+
+        .category-card:focus-visible {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(232, 184, 75, 0.2);
+        }
+
+        .category-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(232, 184, 75, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 28px;
+            font-size: 2.5rem;
+            transform: translateZ(40px);
+            transition: var(--transition-bounce);
+            border: 1px solid rgba(232, 184, 75, 0.05);
+        }
+
+        .category-card:hover .category-icon-wrapper {
+            background: rgba(232, 184, 75, 0.1);
+            transform: translateZ(50px) scale(1.1);
+        }
+
+        .category-title {
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 14px;
+            transform: translateZ(30px);
+            transition: var(--transition-smooth);
+        }
+
+        .category-card:hover .category-title {
+            color: var(--primary);
+        }
+
+        .category-desc {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.6;
+            transform: translateZ(20px);
+        }
+
+        /* SECTION 4: FEATURED PRODUCTS */
+        .products {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--bg) 0%, rgba(28, 25, 22, 0.5) 50%, var(--bg) 100%);
+            position: relative;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-hover);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                0 0 20px rgba(232, 184, 75, 0.08);
+        }
+
+        .product-img-box {
+            background: linear-gradient(135deg, #1C1916, #2A2520);
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-bottom: 1px solid rgba(232, 184, 75, 0.05);
+            overflow: hidden;
+        }
+
+        .product-svg {
+            width: 100%;
+            height: 100%;
+            max-width: 180px;
+            max-height: 180px;
+            transition: var(--transition-bounce);
+        }
+
+        .product-card:hover .product-svg {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+        }
+
+        .badge-organic {
+            background: rgba(76, 175, 80, 0.12);
+            color: #81C784;
+            border: 1px solid rgba(129, 199, 132, 0.25);
+        }
+
+        .badge-best {
+            background: rgba(232, 184, 75, 0.12);
+            color: var(--primary);
+            border: 1px solid rgba(232, 184, 75, 0.25);
+        }
+
+        .badge-new {
+            background: rgba(200, 82, 42, 0.12);
+            color: #FF8A65;
+            border: 1px solid rgba(255, 138, 101, 0.25);
+        }
+
+        .product-info {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-meta {
+            font-size: 0.78rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 16px;
+        }
+
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .btn-add-cart {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(232, 184, 75, 0.08);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-bounce);
+        }
+
+        .btn-add-cart:hover {
+            background: var(--primary);
+            color: var(--bg);
+            border-color: var(--primary);
+            transform: scale(1.1);
+            animation: pulse-btn 1.2s infinite;
+        }
+
+        @keyframes pulse-btn {
+            0% { box-shadow: 0 0 0 0 rgba(232, 184, 75, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(232, 184, 75, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(232, 184, 75, 0); }
+        }
+
+        /* SECTION 5: WHY CHOOSE US & PILLARS */
+        .why-us {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .why-us::before {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            left: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(232, 184, 75, 0.04) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Stats Row */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--surface) 0%, rgba(28, 25, 22, 0.6) 100%);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            transition: var(--transition-smooth);
+        }
+
+        .stat-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-icon-box {
+            width: 68px;
+            height: 68px;
+            border-radius: 20px;
+            background: rgba(200, 82, 42, 0.08);
+            border: 1px solid rgba(200, 82, 42, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .stat-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 3.5vw, 2.6rem);
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--muted);
+            font-weight: 500;
+            margin-top: 6px;
+        }
+
+        /* Feature Pillars Grid */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .pillar-card {
+            text-align: center;
+            padding: 30px 20px;
+            transition: var(--transition-smooth);
+        }
+
+        .pillar-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 24px;
+            color: var(--primary);
+            filter: drop-shadow(0 4px 8px rgba(232, 184, 75, 0.15));
+        }
+
+        .pillar-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .pillar-desc {
+            font-size: 0.88rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* SECTION 6: TESTIMONIALS */
+        .testimonials {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--bg) 0%, rgba(28, 25, 22, 0.3) 100%);
+            position: relative;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .testimonial-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .testimonial-card::before {
+            content: '“';
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-family: var(--font-display);
+            font-size: 6rem;
+            color: rgba(232, 184, 75, 0.05);
+            line-height: 1;
+            font-weight: 900;
+        }
+
+        .testimonial-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+        }
+
+        .stars {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 24px;
+        }
+
+        .star-icon {
+            width: 18px;
+            height: 18px;
+            fill: var(--primary);
+        }
+
+        .quote {
+            font-size: 0.98rem;
+            color: var(--text);
+            line-height: 1.7;
+            margin-bottom: 30px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .author-box {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: auto;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--bg);
+            font-size: 1rem;
+        }
+
+        .author-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .author-name {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        .author-title {
+            font-size: 0.78rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* SECTION 7: NEWSLETTER SIGNUP */
+        .newsletter {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .newsletter-wrapper {
+            background: linear-gradient(135deg, rgba(28, 25, 22, 0.95) 0%, rgba(15, 13, 11, 0.98) 100%);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Ambient Shimmer Light */
+        .newsletter-shimmer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                125deg,
+                rgba(232, 184, 75, 0) 35%,
+                rgba(232, 184, 75, 0.03) 45%,
+                rgba(232, 184, 75, 0.06) 50%,
+                rgba(232, 184, 75, 0.03) 55%,
+                rgba(232, 184, 75, 0) 65%
+            );
+            background-size: 250% 100%;
+            animation: bg-shimmer-move 7s infinite linear;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes bg-shimmer-move {
+            0% { background-position: 180% 0; }
+            100% { background-position: -80% 0; }
+        }
+
+        .newsletter-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-icon {
+            width: 54px;
+            height: 54px;
+            margin: 0 auto 24px;
+            color: var(--primary);
+            filter: drop-shadow(0 4px 10px rgba(232, 184, 75, 0.2));
+        }
+
+        .newsletter-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+
+        .newsletter-desc {
+            font-size: 0.95rem;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 36px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .input-group {
+            flex-grow: 1;
+            position: relative;
+        }
+
+        .newsletter-input {
+            width: 100%;
+            padding: 18px 24px;
+            border-radius: 50px;
+            border: 1px solid rgba(245, 240, 228, 0.15);
+            background: rgba(15, 13, 11, 0.6);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+        }
+
+        .newsletter-input:focus {
+            border-color: var(--primary);
+            background: rgba(15, 13, 11, 0.8);
+            outline: none;
+            box-shadow: 0 0 15px rgba(232, 184, 75, 0.1);
+        }
+
+        .newsletter-input::placeholder {
+            color: var(--muted);
+        }
+
+        .btn-subscribe {
+            padding: 0 36px;
+            background: var(--primary);
+            color: var(--bg);
+            border: none;
+            white-space: nowrap;
+        }
+
+        .btn-subscribe:hover {
+            background: var(--primary-hover);
+        }
+
+        /* Newsletter Success Message Alert styling */
+        .newsletter-success {
+            display: none;
+            margin-top: 15px;
+            color: #81C784;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 600px) {
+            .newsletter-wrapper {
+                padding: 50px 24px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .btn-subscribe {
+                padding: 18px;
+                width: 100%;
+            }
+        }
+
+        /* SECTION 8: FOOTER */
+        .footer {
+            background: #090807;
+            border-top: 1px solid var(--border);
+            padding: 80px 0 40px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr repeat(3, 0.80fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-brand .logo {
+            width: fit-content;
+        }
+
+        .footer-brand-text {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.6;
+            max-width: 280px;
+        }
+
+        .footer-contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-contact-icon {
+            width: 16px;
+            height: 16px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .footer-contact-item a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-contact-item a:hover {
+            color: var(--primary);
+        }
+
+        .footer-col-title {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 24px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .footer-link a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: var(--transition-smooth);
+            display: inline-block;
+        }
+
+        .footer-link a:hover {
+            color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(245, 240, 228, 0.03);
+            border: 1px solid rgba(245, 240, 228, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            cursor: pointer;
+            transition: var(--transition-bounce);
+            text-decoration: none;
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            color: var(--bg);
+            border-color: var(--primary);
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .social-icon {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(245, 240, 228, 0.05);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            color: var(--muted);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-bottom-links a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 900px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-bottom-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Grain Overlay -->
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <!-- Sticky Glassmorphism Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo" aria-label="Vistara General Store Home">
+                <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 2.5C16 2.5 21 8.5 21 14.5C21 20.299 18.761 25 16 25C13.239 25 11 20.299 11 14.5C11 8.5 16 2.5 16 2.5Z" fill="var(--primary)"/>
+                    <path d="M16 2.5C16 2.5 12 8.5 12 14.5C12 20.299 15.134 25 19 25C22.866 25 25 20.299 25 14.5C25 8.5 21 2.5 21 2.5Z" fill="var(--secondary)" style="mix-blend-mode: screen; opacity: 0.85;"/>
+                </svg>
+                <div class="logo-text-wrapper">
+                    <span class="logo-text">Vistara</span>
+                    <span class="logo-subtext">General Store</span>
+                </div>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#categories" class="nav-link">Categories</a>
+                <a href="#products" class="nav-link">Products</a>
+                <a href="#why-us" class="nav-link">Why Us</a>
+                <a href="#testimonials" class="nav-link">Testimonials</a>
+                <a href="#contact" class="nav-link btn-nav-contact">Contact</a>
+            </div>
+            <button class="mobile-nav-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: HERO -->
+    <header class="hero" id="home">
+        <!-- Floating Badges -->
+        <div class="floating-badge badge-1" aria-hidden="true">
+            <span style="font-size:1.2rem;">🌾</span>
+            <span>Local First</span>
+        </div>
+        <div class="floating-badge badge-2" aria-hidden="true">
+            <span style="font-size:1.2rem;">🥑</span>
+            <span>Organic Certified</span>
+        </div>
+        <div class="floating-badge badge-3" aria-hidden="true">
+            <span style="font-size:1.2rem;">✨</span>
+            <span>Premium Quality</span>
+        </div>
+
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="hero-pretitle">Vistara General Store</span>
+                <h1 class="hero-title" id="heroTitle">Your Neighborhood. Elevated.</h1>
+                <div class="underline-wrapper" aria-hidden="true">
+                    <svg class="draw-underline" viewBox="0 0 300 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12C90 5 195 4 295 10" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <p class="hero-subtitle">
+                    Everything you need. Nothing you don't. We serve our neighborhood with carefully sourced premium fresh produce, daily essentials, and local goods of quality.
+                </p>
+                <div class="hero-actions">
+                    <a href="#products" class="btn btn-primary">Shop Now</a>
+                    <a href="#why-us" class="btn btn-secondary">Our Story</a>
+                </div>
+            </div>
+            <div class="hero-graphic" aria-hidden="true">
+                <div class="hero-circle-bg"></div>
+                <!-- Premium Custom Grocery SVG illustration -->
+                <svg class="hero-main-illustration" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Elegant Circular Background Grid lines -->
+                    <circle cx="200" cy="200" r="170" stroke="rgba(232, 184, 75, 0.1)" stroke-width="1.5" stroke-dasharray="8 6"/>
+                    <circle cx="200" cy="200" r="130" stroke="rgba(232, 184, 75, 0.08)" stroke-width="1"/>
+                    
+                    <!-- Wheat Stem 1 (Left) -->
+                    <path d="M100 320C100 320 115 250 145 200" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M145 200C150 190 162 188 162 188C162 188 152 198 147 205" fill="var(--primary)"/>
+                    <path d="M138 215C145 204 156 200 156 200C156 200 148 212 140 220" fill="var(--primary)"/>
+                    <path d="M128 230C136 218 148 213 148 213C148 213 140 226 130 234" fill="var(--primary)"/>
+                    
+                    <!-- Wheat Stem 2 (Right) -->
+                    <path d="M300 320C300 320 285 250 255 200" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M255 200C250 190 238 188 238 188C238 188 248 198 253 205" fill="var(--primary)"/>
+                    <path d="M262 215C255 204 244 200 244 200C244 200 252 212 260 220" fill="var(--primary)"/>
+                    <path d="M272 230C264 218 252 213 252 213C252 213 260 226 270 234" fill="var(--primary)"/>
+                    
+                    <!-- Front Basket / Bowl -->
+                    <path d="M110 260C110 240 290 240 290 260C290 290 260 330 200 330C140 330 110 290 110 260Z" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+                    <!-- Horizontal details on basket -->
+                    <path d="M115 275H285" stroke="rgba(232, 184, 75, 0.08)" stroke-width="2"/>
+                    <path d="M125 295H275" stroke="rgba(232, 184, 75, 0.08)" stroke-width="2"/>
+                    
+                    <!-- Pear inside basket -->
+                    <path d="M165 240C150 240 140 215 155 185C165 165 190 165 195 185C205 210 190 240 165 240Z" fill="var(--primary)" opacity="0.9"/>
+                    <path d="M180 170C180 170 185 160 182 153" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M182 153C185 153 194 158 194 163" fill="var(--secondary)" opacity="0.6"/>
+                    
+                    <!-- Pomegranate inside basket -->
+                    <circle cx="230" cy="225" r="35" fill="var(--secondary)"/>
+                    <path d="M230 190L230 180M225 183L235 183" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="218" cy="215" r="5" fill="rgba(255,255,255,0.15)"/>
+                    
+                    <!-- Center Apple (Foreground) -->
+                    <path d="M200 255C185 255 175 235 175 215C175 195 190 190 200 195C210 190 225 195 225 215C225 235 215 255 200 255Z" fill="#C8522A"/>
+                    <path d="M200 195C200 195 202 185 198 178" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M198 178C202 178 212 183 210 188" fill="var(--primary)" opacity="0.8"/>
+                    
+                    <!-- Glow Highlights -->
+                    <circle cx="200" cy="200" r="8" fill="rgba(232,184,75,0.3)" filter="blur(2px)"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 2: MARQUEE TICKER -->
+    <div class="marquee" aria-label="Product Categories Ticker">
+        <div class="marquee-group">
+            <div class="marquee-item">Fresh Produce <span class="marquee-bullet">•</span></div>
+            <div class="marquee-item">Daily Essentials <span class="marquee-bullet">•</span></div>
+            <div class="marquee-item">Organic & Natural <span class="marquee-bullet">•</span></div>
+            <div class="marquee-item">Home & Living <span class="marquee-bullet">•</span></div>
+            <div class="marquee-item">Local Brands <span class="marquee-bullet">•</span></div>
+            <div class="marquee-item">Snacks & Beverages <span class="marquee-bullet">•</span></div>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+            <div class="marquee-item">Fresh Produce <span class="marquee-bullet">•</span></div>
+            <div class="marquee-item">Daily Essentials <span class="marquee-bullet">•</span></div>
+            <div class="marquee-item">Organic & Natural <span class="marquee-bullet">•</span></div>
+            <div class="marquee-item">Home & Living <span class="marquee-bullet">•</span></div>
+            <div class="marquee-item">Local Brands <span class="marquee-bullet">•</span></div>
+            <div class="marquee-item">Snacks & Beverages <span class="marquee-bullet">•</span></div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: CATEGORIES GRID -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <span class="section-tagline">Browse Our Aisles</span>
+                <h2 class="section-title">Explore Store <span>Categories</span></h2>
+            </div>
+            <div class="categories-grid">
+                <!-- Card 1 -->
+                <div class="category-card reveal-on-scroll delay-100" tabindex="0" aria-label="Fresh Produce Category. Click to browse.">
+                    <div class="category-icon-wrapper">🍎</div>
+                    <h3 class="category-title">Fresh Produce</h3>
+                    <p class="category-desc">Farm-to-table organic vegetables, ripe seasonal fruits, and fresh local herbs harvested daily.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="category-card reveal-on-scroll delay-200" tabindex="0" aria-label="Bakery Category. Click to browse.">
+                    <div class="category-icon-wrapper">🥖</div>
+                    <h3 class="category-title">Bakery</h3>
+                    <p class="category-desc">Artisanal sourdoughs, warm morning pastries, and gluten-free goods baked in-house daily.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="category-card reveal-on-scroll delay-300" tabindex="0" aria-label="Dairy and Eggs Category. Click to browse.">
+                    <div class="category-icon-wrapper">🥛</div>
+                    <h3 class="category-title">Dairy & Eggs</h3>
+                    <p class="category-desc">Grass-fed pasture butter, organic free-range farm eggs, and locally sourced specialty cheeses.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="category-card reveal-on-scroll delay-100" tabindex="0" aria-label="Beverages Category. Click to browse.">
+                    <div class="category-icon-wrapper">🥤</div>
+                    <h3 class="category-title">Beverages</h3>
+                    <p class="category-desc">Cold-pressed juices, small-batch cold brews, fine craft sodas, and organic botanical teas.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="category-card reveal-on-scroll delay-200" tabindex="0" aria-label="Household Category. Click to browse.">
+                    <div class="category-icon-wrapper">🧼</div>
+                    <h3 class="category-title">Household</h3>
+                    <p class="category-desc">Eco-friendly plant-based cleaning supplies, low-waste detergents, and home essentials.</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="category-card reveal-on-scroll delay-300" tabindex="0" aria-label="Personal Care Category. Click to browse.">
+                    <div class="category-icon-wrapper">🧴</div>
+                    <h3 class="category-title">Personal Care</h3>
+                    <p class="category-desc">Nourishing organic soaps, botanical hair care, and clean-ingredient skin formulations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: FEATURED PRODUCTS -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <span class="section-tagline">Handpicked for You</span>
+                <h2 class="section-title">Featured <span>Products</span></h2>
+            </div>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card reveal-on-scroll delay-100">
+                    <div class="product-img-box">
+                        <span class="product-badge badge-organic">Organic</span>
+                        <!-- Custom SVG Apple -->
+                        <svg class="product-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="35" fill="rgba(232, 184, 75, 0.03)"/>
+                            <path d="M50 72C40 72 32 60 32 48C32 36 43 32 50 35C57 32 68 36 68 48C68 60 60 72 50 72Z" fill="var(--secondary)"/>
+                            <!-- Apple Stalk -->
+                            <path d="M50 35C50 35 52 25 48 20" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Apple Leaf -->
+                            <path d="M50 28C55 28 62 30 60 35C58 35 53 33 50 28Z" fill="var(--primary)"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-meta">Fresh Produce • 1lb Bag</span>
+                        <h3 class="product-name">Honey Crisp Apples</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$3.99</span>
+                            <button class="btn-add-cart" aria-label="Add Honey Crisp Apples to Cart">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card reveal-on-scroll delay-200">
+                    <div class="product-img-box">
+                        <span class="product-badge badge-best">Best Seller</span>
+                        <!-- Custom SVG Bread -->
+                        <svg class="product-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="35" fill="rgba(232, 184, 75, 0.03)"/>
+                            <path d="M25 55C25 42 35 32 50 32C65 32 75 42 75 55C75 62 65 68 50 68C35 68 25 62 25 55Z" fill="var(--primary)" opacity="0.9"/>
+                            <!-- Score Marks -->
+                            <path d="M38 42L42 50" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M48 40L52 48" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M58 42L62 50" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-meta">Bakery • 500g Loaf</span>
+                        <h3 class="product-name">Fresh Sourdough Bread</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$5.50</span>
+                            <button class="btn-add-cart" aria-label="Add Fresh Sourdough Bread to Cart">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card reveal-on-scroll delay-300">
+                    <div class="product-img-box">
+                        <span class="product-badge badge-new">New</span>
+                        <!-- Custom SVG Bottle -->
+                        <svg class="product-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="35" fill="rgba(232, 184, 75, 0.03)"/>
+                            <!-- Bottle Body -->
+                            <path d="M38 42C38 35 44 32 44 26V20H56V26C56 32 62 35 62 42V75C62 78 59 80 56 80H44C41 80 38 78 38 75V42Z" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+                            <!-- Label -->
+                            <rect x="42" y="46" width="16" height="20" rx="2" fill="var(--primary)" opacity="0.85"/>
+                            <!-- Coffee liquid inside -->
+                            <path d="M40 50V74C40 76 42 78 44 78H56C58 78 60 76 60 74V50H40Z" fill="var(--secondary)" opacity="0.3"/>
+                            <!-- Gold Cap -->
+                            <rect x="43" y="16" width="14" height="4" fill="var(--primary)"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-meta">Beverages • 32oz Bottle</span>
+                        <h3 class="product-name">Cold Brew Concentrate</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$12.99</span>
+                            <button class="btn-add-cart" aria-label="Add Cold Brew Concentrate to Cart">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card reveal-on-scroll delay-400">
+                    <div class="product-img-box">
+                        <span class="product-badge badge-organic">Organic</span>
+                        <!-- Custom SVG Olive Oil -->
+                        <svg class="product-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="35" fill="rgba(232, 184, 75, 0.03)"/>
+                            <!-- Tall Bottle -->
+                            <path d="M42 30C42 26 46 22 46 18V14H54V18C54 22 58 26 58 30V76C58 78 56 80 54 80H46C44 80 42 78 42 76V30Z" fill="#2E4A2A" stroke="var(--border)" stroke-width="1.5"/>
+                            <!-- Golden Label -->
+                            <rect x="44" y="38" width="12" height="26" rx="1" fill="var(--primary)" opacity="0.9"/>
+                            <!-- Golden Drop Detail -->
+                            <path d="M50 44C48 47 47 49 47 51C47 53 48.3 54 50 54C51.7 54 53 53 53 51C53 49 52 47 50 44Z" fill="var(--secondary)"/>
+                            <!-- Neck wrap -->
+                            <rect x="45" y="18" width="10" height="4" fill="var(--primary)"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-meta">Pantry • 500ml Bottle</span>
+                        <h3 class="product-name">Artisanal Olive Oil</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$18.50</span>
+                            <button class="btn-add-cart" aria-label="Add Artisanal Olive Oil to Cart">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: WHY CHOOSE US & PILLARS -->
+    <section class="why-us" id="why-us">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <span class="section-tagline">Our Commitment</span>
+                <h2 class="section-title">Rooted in <span>Community</span></h2>
+            </div>
+            
+            <!-- Count-up Stats Grid -->
+            <div class="stats-container" id="statsContainer">
+                <!-- Stat 1 -->
+                <div class="stat-card reveal-on-scroll delay-100">
+                    <div class="stat-icon-box">📦</div>
+                    <div class="stat-info">
+                        <span class="stat-number" data-target="2500" data-suffix="+">0</span>
+                        <span class="stat-label">Products Stocked</span>
+                    </div>
+                </div>
+                <!-- Stat 2 -->
+                <div class="stat-card reveal-on-scroll delay-200">
+                    <div class="stat-icon-box">📅</div>
+                    <div class="stat-info">
+                        <span class="stat-number" data-target="15" data-suffix="+ Years">0</span>
+                        <span class="stat-label">Serving Locals</span>
+                    </div>
+                </div>
+                <!-- Stat 3 -->
+                <div class="stat-card reveal-on-scroll delay-300">
+                    <div class="stat-icon-box">❤️</div>
+                    <div class="stat-info">
+                        <span class="stat-number" data-target="98" data-suffix="%">0</span>
+                        <span class="stat-label">Happy Customers</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillars Grid -->
+            <div class="pillars-grid">
+                <!-- Pillar 1 -->
+                <div class="pillar-card reveal-on-scroll delay-100">
+                    <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2C12 2 14.5 5.5 15 9.5C15.5 13.5 12 17 8 17C4 17 2 13.5 2 9.5C2 5.5 5 2 5 2C5 2 7 8 9 9C11 10 12 2 12 2Z"/>
+                        <path d="M12 2C12 2 9.5 5.5 9 9.5C8.5 13.5 12 17 16 17C20 17 22 13.5 22 9.5C22 5.5 19 2 19 2C19 2 17 8 15 9C13 10 12 2 12 2Z" style="opacity:0.75;"/>
+                    </svg>
+                    <h3 class="pillar-title">Fresh Daily</h3>
+                    <p class="pillar-desc">Sourced directly from local farmers and artisan producers each morning.</p>
+                </div>
+                <!-- Pillar 2 -->
+                <div class="pillar-card reveal-on-scroll delay-200">
+                    <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="6" width="18" height="15" rx="2"/>
+                        <path d="M3 10H21"/>
+                        <path d="M8 14H16"/>
+                        <path d="M12 6V3"/>
+                    </svg>
+                    <h3 class="pillar-title">Best Prices</h3>
+                    <p class="pillar-desc">Premium quality goods at accessible, community-friendly pricing models.</p>
+                </div>
+                <!-- Pillar 3 -->
+                <div class="pillar-card reveal-on-scroll delay-300">
+                    <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="1" y="3" width="15" height="13"/>
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                        <circle cx="5.5" cy="18.5" r="2.5"/>
+                        <circle cx="18.5" cy="18.5" r="2.5"/>
+                    </svg>
+                    <h3 class="pillar-title">Home Delivery</h3>
+                    <p class="pillar-desc">Free, same-day neighborhood deliveries for all orders over $50.</p>
+                </div>
+                <!-- Pillar 4 -->
+                <div class="pillar-card reveal-on-scroll delay-400">
+                    <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                    </svg>
+                    <h3 class="pillar-title">Easy Returns</h3>
+                    <p class="pillar-desc">No hassle, straightforward exchanges or returns within 14 days of purchase.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: TESTIMONIALS -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <span class="section-tagline">Client Voices</span>
+                <h2 class="section-title">Loved by the <span>Neighborhood</span></h2>
+            </div>
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card reveal-on-scroll delay-100">
+                    <div class="stars" aria-label="5 out of 5 stars rating">
+                        <!-- 5 Stars SVGs -->
+                        <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <blockquote class="quote">
+                        "Vistara has completely elevated our weekly grocery routine. The artisanal honey selection and freshly baked sourdough are unmatched."
+                    </blockquote>
+                    <div class="author-box">
+                        <div class="author-avatar">SJ</div>
+                        <div class="author-info">
+                            <cite class="author-name">Sarah Jenkins</cite>
+                            <span class="author-title">Downtown Resident</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card reveal-on-scroll delay-200">
+                    <div class="stars" aria-label="5 out of 5 stars rating">
+                        <!-- 5 Stars SVGs -->
+                        <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <blockquote class="quote">
+                        "High-end quality meets true neighborhood warmth. Their commitment to sourcing local products and supporting nearby farms makes all the difference."
+                    </blockquote>
+                    <div class="author-box">
+                        <div class="author-avatar">MV</div>
+                        <div class="author-info">
+                            <cite class="author-name">Marcus Vance</cite>
+                            <span class="author-title">Local Chef</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card reveal-on-scroll delay-300">
+                    <div class="stars" aria-label="5 out of 5 stars rating">
+                        <!-- 5 Stars SVGs -->
+                        <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <blockquote class="quote">
+                        "The service is just as premium as the products. The local home delivery is prompt, and everything is packaged beautifully. A true neighborhood gem."
+                    </blockquote>
+                    <div class="author-box">
+                        <div class="author-avatar">ER</div>
+                        <div class="author-info">
+                            <cite class="author-name">Elena Rostova</cite>
+                            <span class="author-title">Food Writer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: NEWSLETTER SIGNUP -->
+    <section class="newsletter" id="contact">
+        <div class="container">
+            <div class="newsletter-wrapper reveal-on-scroll">
+                <div class="newsletter-shimmer"></div>
+                <div class="newsletter-inner">
+                    <svg class="newsletter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                    <h2 class="newsletter-title">Subscribe to the Courier</h2>
+                    <p class="newsletter-desc">Get weekly recipes, notifications of seasonal arrivals, and premium store offers straight to your inbox. No spam. Unsubscribe anytime.</p>
+                    <form class="newsletter-form" id="newsletterForm" onsubmit="handleSubscribe(event)">
+                        <div class="input-group">
+                            <input type="email" class="newsletter-input" placeholder="Your email address" required aria-label="Email address for newsletter signup">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-subscribe">Get Offers</button>
+                    </form>
+                    <div class="newsletter-success" id="successMsg">✨ Thank you! You've successfully subscribed to our weekly newsletter.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Brand & Contact Info -->
+                <div class="footer-brand">
+                    <a href="#" class="logo" aria-label="Vistara General Store Home">
+                        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 2.5C16 2.5 21 8.5 21 14.5C21 20.299 18.761 25 16 25C13.239 25 11 20.299 11 14.5C11 8.5 16 2.5 16 2.5Z" fill="var(--primary)"/>
+                            <path d="M16 2.5C16 2.5 12 8.5 12 14.5C12 20.299 15.134 25 19 25C22.866 25 25 20.299 25 14.5C25 8.5 21 2.5 21 2.5Z" fill="var(--secondary)" style="mix-blend-mode: screen; opacity: 0.85;"/>
+                        </svg>
+                        <div class="logo-text-wrapper">
+                            <span class="logo-text">Vistara</span>
+                            <span class="logo-subtext">General Store</span>
+                        </div>
+                    </a>
+                    <p class="footer-brand-text">Everything you need. Nothing you don't. High-end grocery meet neighborhood charm.</p>
+                    <div class="footer-contact-info">
+                        <div class="footer-contact-item">
+                            <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>42 Market Street, Downtown</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <a href="tel:+15550123456">+1 (555) 012-3456</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Shop Links -->
+                <div>
+                    <h3 class="footer-col-title">Shop</h3>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="#categories">Fresh Produce</a></li>
+                        <li class="footer-link"><a href="#categories">Bakery & Grains</a></li>
+                        <li class="footer-link"><a href="#categories">Dairy & Cheese</a></li>
+                        <li class="footer-link"><a href="#products">Featured Goods</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Company Links -->
+                <div>
+                    <h3 class="footer-col-title">Company</h3>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="#why-us">Our Story</a></li>
+                        <li class="footer-link"><a href="#">Local Sourcing</a></li>
+                        <li class="footer-link"><a href="#">Careers</a></li>
+                        <li class="footer-link"><a href="#">Sustainability</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Support & Social -->
+                <div>
+                    <h3 class="footer-col-title">Support</h3>
+                    <ul class="footer-links" style="margin-bottom:20px;">
+                        <li class="footer-link"><a href="#">Store FAQ</a></li>
+                        <li class="footer-link"><a href="#">Delivery Policies</a></li>
+                        <li class="footer-link"><a href="#contact">Contact Us</a></li>
+                    </ul>
+                    <div class="social-links">
+                        <!-- Mock Social Handles -->
+                        <a class="social-btn" aria-label="Vistara General Store on Instagram" href="#">
+                            <svg class="social-icon" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                        </a>
+                        <a class="social-btn" aria-label="Vistara General Store on Facebook" href="#">
+                            <svg class="social-icon" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.8c4.56-.93 8-4.96 8-9.8z"/></svg>
+                        </a>
+                        <a class="social-btn" aria-label="Vistara General Store on Twitter" href="#">
+                            <svg class="social-icon" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 0 1-2.825.775 4.958 4.958 0 0 0 2.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 0 0-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 0 0-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 0 1-2.228-.616v.06a4.923 4.923 0 0 0 3.946 4.827 4.996 4.996 0 0 1-2.212.085 4.936 4.936 0 0 0 4.604 3.417 9.867 9.867 0 0 1-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 0 0 7.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0 0 24 4.59z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Vistara General Store. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initHeroText();
+            initNavbarScroll();
+            initIntersectionObserver();
+            init3DTilt();
+            initMobileNav();
+            initScrollSpy();
+        });
+
+        // 1. Hero text letter-by-letter reveal
+        function initHeroText() {
+            const titleElement = document.getElementById('heroTitle');
+            if (!titleElement) return;
+
+            const text = titleElement.textContent;
+            titleElement.textContent = '';
+            titleElement.style.opacity = '1';
+
+            // Split by characters to animate them individually
+            const chars = text.split('');
+            chars.forEach((char, index) => {
+                const span = document.createElement('span');
+                span.className = 'char';
+                span.textContent = char === ' ' ? '\u00A0' : char; // preserve space
+                span.style.setProperty('--char-index', index);
+                
+                // Add class after a small timeout to trigger animation
+                setTimeout(() => {
+                    span.classList.add('revealed');
+                }, 50);
+
+                titleElement.appendChild(span);
+            });
+        }
+
+        // 2. Navbar glassmorphism scroll trigger
+        function initNavbarScroll() {
+            const navbar = document.getElementById('navbar');
+            if (!navbar) return;
+
+            const toggleNavbarClass = () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            };
+
+            window.addEventListener('scroll', toggleNavbarClass);
+            toggleNavbarClass(); // run on load in case page was scrolled
+        }
+
+        // 3. Mobile Hamburger Navigation Overlay
+        function initMobileNav() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            const links = document.querySelectorAll('.nav-link');
+
+            if (!menuToggle || !navLinks) return;
+
+            const toggleMenu = () => {
+                const isOpen = navLinks.classList.toggle('active');
+                menuToggle.classList.toggle('open');
+                menuToggle.setAttribute('aria-expanded', isOpen);
+                
+                // Disable scrolling on body when mobile menu is open
+                if (isOpen) {
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    document.body.style.overflow = '';
+                }
+            };
+
+            menuToggle.addEventListener('click', toggleMenu);
+
+            // Close menu when a link is clicked
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navLinks.classList.contains('active')) {
+                        toggleMenu();
+                    }
+                });
+            });
+        }
+
+        // 4. Staggered reveal animations & Stats counter
+        function initIntersectionObserver() {
+            const revealElements = document.querySelectorAll('.reveal-on-scroll');
+            
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        observer.unobserve(entry.target); // stop watching once animated
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -50px 0px' // triggers slightly before entering viewport fully
+            });
+
+            revealElements.forEach(el => observer.observe(el));
+
+            // Stats Count-up Observer
+            const statsContainer = document.getElementById('statsContainer');
+            const stats = document.querySelectorAll('.stat-number');
+            let hasCounted = false;
+
+            if (statsContainer && stats.length > 0) {
+                const statsObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && !hasCounted) {
+                            stats.forEach(stat => startCountUp(stat));
+                            hasCounted = true;
+                            statsObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.2 });
+
+                statsObserver.observe(statsContainer);
+            }
+        }
+
+        // Count-up helper function
+        function startCountUp(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const suffix = element.getAttribute('data-suffix') || '';
+            const duration = 2200; // time in ms
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // cubic-bezier easeOutExpo formula
+                const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                const currentVal = Math.floor(easeProgress * target);
+                
+                element.textContent = currentVal.toLocaleString() + suffix;
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+            requestAnimationFrame(update);
+        }
+
+        // 5. Subtle 3D Card Tilt Effect on Hover
+        function init3DTilt() {
+            const cards = document.querySelectorAll('.category-card');
+            
+            // Only run on desktop devices with fine pointers for optimal usability
+            const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+            if (isTouchDevice) return;
+
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    // Max rotation: 7 degrees for subtle effect
+                    const rotateX = ((centerY - y) / centerY) * 7;
+                    const rotateY = ((x - centerX) / centerX) * 7;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                });
+            });
+        }
+
+        // 6. Navigation Scrollspy
+        function initScrollSpy() {
+            const sections = document.querySelectorAll('section, header');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let currentSectionId = '';
+                const scrollPos = window.scrollY + 160; // offset for nav height
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+
+                    if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                        currentSectionId = section.getAttribute('id') || '';
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    const href = link.getAttribute('href');
+                    if (href === '#' && currentSectionId === 'home') {
+                        link.classList.add('active');
+                    } else if (href === `#${currentSectionId}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Newsletter Form Handle Simulation
+        function handleSubscribe(event) {
+            event.preventDefault();
+            const form = document.getElementById('newsletterForm');
+            const successMsg = document.getElementById('successMsg');
+            
+            if (form && successMsg) {
+                form.style.display = 'none';
+                successMsg.style.display = 'block';
+                successMsg.style.opacity = '0';
+                
+                // Fade in success message
+                let opacity = 0;
+                const fadeIn = setInterval(() => {
+                    if (opacity < 1) {
+                        opacity += 0.1;
+                        successMsg.style.opacity = opacity;
+                    } else {
+                        clearInterval(fadeIn);
+                    }
+                }, 30);
+            }
+        }
+    </script>
+</body>
+</html>
